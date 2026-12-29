@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Karantina 34</title>
-<meta name="claude:search" content="Karantina 34, davet koduyla girilen, kişi sınırı olmayan birinci şahıs 3D zombi oyunu. Üç harita (liman, metro ve dev şehir) ve dört mod var: tur tur hayatta kalma, iki takımlı bölge savaşı, enfeksiyon ve silah yarışı. Oyuncular sürüye karışan gizli bir zombi olarak da oynayıp 4 vuruşta diğerlerini dönüştürebilir. Yağmurlu gece, gerçekçi modeller; co-op zombies FPS, round-based survival, hidden infected.">
+<title>TEKMER-46</title>
+<meta name="claude:search" content="TEKMER-46, davet koduyla girilen, kişi sınırı olmayan birinci şahıs 3D zombi oyunu. Üç harita (liman, metro ve dev şehir) ve dört mod var: tur tur hayatta kalma, iki takımlı bölge savaşı, enfeksiyon ve silah yarışı. Oyuncular sürüye karışan gizli bir zombi olarak da oynayıp 4 vuruşta diğerlerini dönüştürebilir. Yağmurlu gece, gerçekçi modeller; co-op zombies FPS, round-based survival, hidden infected.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
 :root{--bone:#ece4d6;--dim:#b3aa9c;--blood:#c5301d;--ink:#0f1114;--slab:#1a1d21ee;--line:#3b3e42;--ok:#7fc77a;--gold:#e9b949}
@@ -35,7 +35,7 @@ body.play,body.play *{cursor:none!important}
 <style>
 #menu{background:linear-gradient(90deg,#0b0d0ff2 0,#0b0d0fc4 34%,#0b0d0f00 66%)}
 .mn{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;width:min(420px,100%);padding:28px 0 28px max(5vw,20px)}
-.mn h1{font-size:clamp(56px,9vw,92px);letter-spacing:-.01em}
+.mn h1{white-space:nowrap;font-size:clamp(52px,8.4vw,88px);letter-spacing:-.01em}
 .mn p{margin:0;max-width:38ch;color:#d8d0c2}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 #codeI{text-transform:uppercase;letter-spacing:.22em;font-weight:700}
@@ -45,14 +45,14 @@ body.play,body.play *{cursor:none!important}
 </style>
 <section id="menu" class="screen" hidden>
 <form id="jf" class="mn" autocomplete="off">
-<h1>Karantina 34</h1>
+<h1>TEKMER-46</h1>
 <p>Birinci şahıs zombi savaşı. Davet kodunu paylaş, istediğiniz kadar kişi girsin: hayatta kalın, çarpışın ya da sürüye karışıp avlanın.</p>
 <label for="nameI">Oyundaki adın</label>
 <input id="nameI" maxlength="14" placeholder="Adını yaz">
 <button type="button" class="main" id="mkB">Oda kur</button>
 <div class="row"><input id="codeI" maxlength="5" placeholder="DAVET KODU" aria-label="Davet kodu" spellcheck="false" autocapitalize="characters"><button id="joB">Katıl</button></div>
 <div id="msg" role="status"></div>
-<div class="lnk"><button type="button" id="soB">Botlarla dene</button><button type="button" id="setB">Ayarlar</button><button type="button" data-keys>Tuşlar</button><claude-share></claude-share></div>
+<div class="lnk"><button type="button" id="soB">Botlarla dene</button><button type="button" id="crB">Kariyer</button><button type="button" id="setB">Ayarlar</button><button type="button" data-keys>Tuşlar</button><claude-share></claude-share></div>
 </form>
 </section>
 
@@ -94,6 +94,7 @@ button[aria-pressed=true]:hover,button[aria-pressed=true]:focus{background:var(-
 <div id="sdR"><span>Tarafın</span><div class="seg"><button id="sdA"></button><button id="sdB"></button></div><div id="sdN"></div></div>
 <div><span>Harita</span><div class="seg" id="mps"></div><div id="mpD" class="nt"></div></div>
 <div><span>Sınıfın</span><div class="seg" id="cls"></div><div id="clD" class="nt"></div></div>
+<div><span>Silah kaplaman</span><div class="seg" id="sks"></div><div id="skN" class="nt"></div></div>
 <div><span>Zorluk</span><div class="seg" id="dfs"></div></div>
 <div id="btR"><span>Bot sayısı</span><div class="seg" id="bts"></div><div id="btN" class="nt"></div></div>
 </div>
@@ -175,10 +176,11 @@ button[aria-pressed=true]:hover,button[aria-pressed=true]:focus{background:var(-
 <button id="lockM" hidden>Oynamak için tıkla</button>
 </section>
 
+<section id="crO" hidden><div class="ko"><div class="koh"><h2>Kariyer</h2><button class="main" id="crX">Kapat</button></div><div><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b id="crR"></b><span id="crN" style="color:var(--dim)"></span></div><div class="bar" style="height:8px;background:#000a;margin-top:6px"><i id="crI"></i></div></div><div id="crS"></div><h3 style="margin:6px 0 0;color:var(--gold)">Başarımlar</h3><div id="crA"></div></div></section>
 <section id="kO" hidden><div class="ko"><div class="koh"><h2>Tuşlar</h2><div id="kCw" hidden>Oda kodu <b id="kCd"></b><button id="kCc">Kodu kopyala</button></div><button class="main" id="kX">Kapat</button></div>
 <div class="kog"><div><h3 id="kAh">İnsan oyuncu</h3><div id="kA" class="kl"></div></div><div><h3>Sınıflar ve yetenekleri</h3><div id="kD" class="kl kd"></div><h3 id="kBh">Zombi oyuncu</h3><div id="kB" class="kl"></div><h3>Herkes</h3><div id="kC" class="kl"></div></div></div></div></section>
 <style>
-#kO{position:fixed;inset:0;overflow:auto;background:#0b0d0fee;z-index:7;padding:22px 16px}.ko{max-width:1080px;margin:auto;display:grid;gap:16px}.koh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.koh h2{font-size:44px}#kCw{display:flex;gap:10px;align-items:center}#kCd{font:800 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.1em}
+#sks button{display:flex;align-items:center;gap:7px;padding:8px 12px}#sks i{width:13px;height:13px;border-radius:50%;box-shadow:0 0 0 1px #0006}#crO{position:fixed;inset:0;overflow:auto;background:#0b0d0ff5;z-index:7;padding:22px 16px}#crS{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}#crS div,#crA>div{background:#ffffff0c;padding:10px 12px}#crS b{display:block;font:800 30px/1.1 'Barlow Condensed',Impact,sans-serif}#crS span,#crA span{color:var(--dim);font-size:15px}#crA{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:6px}#crA b{display:block}#crA .bar{height:4px;background:#000a;margin-top:8px}#crA .on{box-shadow:inset 3px 0 var(--gold)}#crA .on b{color:var(--gold)}#crA .on .bar i{background:var(--gold)}.slot{position:relative}.kx{position:absolute;right:4px;top:4px;min-height:32px;width:32px;padding:0;background:#0000;border-color:#0000;color:var(--dim)}.kx:hover{color:#fff}.tag.sy_{background:#0b0d0fb0;padding:2px 8px;font-size:15px}#kO{position:fixed;inset:0;overflow:auto;background:#0b0d0fee;z-index:7;padding:22px 16px}.ko{max-width:1080px;margin:auto;display:grid;gap:16px}.koh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}.koh h2{font-size:44px}#kCw{display:flex;gap:10px;align-items:center}#kCd{font:800 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.1em}
 .kog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:8px 36px}.kog h3{margin:12px 0 6px;font-size:18px;color:var(--gold)}.kog h3.on::after{content:' (şu an sen)';color:var(--ok)}.kl{display:grid;gap:3px}.kl div{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:5px 8px;background:#ffffff0a;font-size:15px}.kl b{color:#fff}.kl span{color:#d2cabc}.kl .on{box-shadow:inset 3px 0 var(--ok);background:#ffffff17}
 #hRc{display:flex;gap:10px;align-items:center}#hRcT{font:800 30px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.1em}
 #over{background:#0b0d0fe0}
@@ -197,11 +199,13 @@ button[aria-pressed=true]:hover,button[aria-pressed=true]:focus{background:var(-
 <div><div style="margin-bottom:6px">Grafik kalitesi</div><div class="seg" id="qs"></div></div>
 <label for="snR">Fare hassasiyeti<input type="range" id="snR" min=".2" max="3" step=".05"></label>
 <label for="fvR">Görüş açısı<input type="range" id="fvR" min="60" max="100" step="1"></label>
+<label for="muR">Müzik<input type="range" id="muR" min="0" max="1" step=".02"></label>
 <label for="vlR">Ses<input type="range" id="vlR" min="0" max="1" step=".02"></label>
+<div id="kkR" hidden><div style="margin-bottom:6px">Odadan çıkar</div><div class="seg" id="kkL"></div></div>
 <div class="seg"><button id="fpB">Kare hızını göster (F3)</button><button id="dnB">Hasar sayıları</button></div>
 <div class="seg"><button class="main" id="pX">Devam et</button><button id="fsB">Tam ekran</button><button id="pZ">Zombi tarafına geç</button><button id="pQ">Oyundan çık</button></div>
 <details><summary>Kullanılan açık kaynaklar</summary><p style="font-size:14px;color:var(--dim)">Karakterler ve hareketler: Microsoft Rocketbox, Copyright (c) 2020 Microsoft, MIT. Silah ve eşya modelleri: Quaternius, CC0. Yüzey dokuları: ambientCG, CC0. 3D motor: three.js, Copyright (c) 2010-2024 three.js authors, MIT. Bağlantı: PeerJS, MIT.</p><p style="font-size:13px;color:var(--dim)">MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including the above copyright notices and this permission notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p></details></div></div>
-<div id="ld"><h2 id="ldH">Karantina 34</h2><div class="bar"><i id="ldI"></i></div><span id="ldT">Şehir yükleniyor</span></div>
+<div id="ld"><h2 id="ldH">TEKMER-46</h2><div class="bar"><i id="ldI"></i></div><span id="ldT">Şehir yükleniyor</span></div>
 <script>window.K34_WS=1</script>
 <script src="assets.js"></script>
 <script src="game.js"></script>
