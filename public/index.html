@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Karantina 34</title>
+<meta name="claude:search" content="Karantina 34, davet koduyla girilen, kişi sınırı olmayan birinci şahıs 3D zombi oyunu. İki harita (liman ve metro) ve dört mod var: tur tur hayatta kalma, iki takımlı bölge savaşı, enfeksiyon ve silah yarışı. Oyuncular sürüye karışan gizli bir zombi olarak da oynayıp 4 vuruşta diğerlerini dönüştürebilir. Yağmurlu gece, gerçekçi modeller; co-op zombies FPS, round-based survival, hidden infected.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--bone:#ece4d6;--dim:#b3aa9c;--blood:#c5301d;--ink:#0f1114;--slab:#1a1d21ee;--line:#3b3e42;--ok:#7fc77a;--gold:#e9b949}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--bone);color-scheme:dark;font:16px/1.45 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,.cd{font-family:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;font-weight:800;line-height:1;margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--line);background:#24282d;border-radius:3px;padding:8px 16px;font-weight:600;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){background:#33383e}
+button:disabled{opacity:.45;cursor:default}
+button.main{background:var(--blood);border-color:var(--blood);color:#fff}
+button.main:hover:not(:disabled){background:#dd3b25}
+button[aria-pressed=true]{background:var(--bone);border-color:var(--bone);color:#17191c;opacity:1}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+input:not([type=range]){min-height:46px;width:100%;border:1px solid #55585c;background:#0c0e10cc;border-radius:3px;padding:8px 14px;font-size:16px}
+input[type=range]{width:100%;accent-color:var(--blood);min-height:32px}
+[hidden]{display:none!important}
+body.play,body.play *{cursor:none!important}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.screen{position:fixed;inset:0;overflow:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<style>
+#menu{background:linear-gradient(90deg,#0b0d0ff2 0,#0b0d0fc4 34%,#0b0d0f00 66%)}
+.mn{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:16px;width:min(420px,100%);padding:28px 0 28px max(5vw,20px)}
+.mn h1{font-size:clamp(56px,9vw,92px);letter-spacing:-.01em}
+.mn p{margin:0;max-width:38ch;color:#d8d0c2}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#codeI{text-transform:uppercase;letter-spacing:.22em;font-weight:700}
+#msg{min-height:22px;color:#ffb59f}
+.lnk{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){#menu{background:#0b0d0fb8}.mn{padding-right:20px;width:100%;max-width:480px}}
+</style>
+<section id="menu" class="screen" hidden>
+<form id="jf" class="mn" autocomplete="off">
+<h1>Karantina 34</h1>
+<p>Birinci şahıs zombi savaşı. Davet kodunu paylaş, istediğiniz kadar kişi girsin: hayatta kalın, çarpışın ya da sürüye karışıp avlanın.</p>
+<label for="nameI">Oyundaki adın</label>
+<input id="nameI" maxlength="14" placeholder="Adını yaz">
+<button type="button" class="main" id="mkB">Oda kur</button>
+<div class="row"><input id="codeI" maxlength="5" placeholder="DAVET KODU" aria-label="Davet kodu" spellcheck="false" autocapitalize="characters"><button id="joB">Katıl</button></div>
+<div id="msg" role="status"></div>
+<div class="lnk"><button type="button" id="soB">Botlarla dene</button><button type="button" id="setB">Ayarlar</button><claude-share></claude-share></div>
+</form>
+</section>
+
+<style>
+#lobby{background:#0b0d0fd9}
+.lb{max-width:1080px;margin:auto;padding:26px max(4vw,16px);display:grid;gap:20px}
+.lh{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.lh h2{font-size:clamp(36px,5vw,52px)}
+#codeB{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--bone);color:#17191c;border-radius:3px;padding:10px 14px}
+#codeO{font:800 40px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.1em}
+#codeB button{color:var(--bone)}
+#sl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-height:252px;overflow:auto}
+#cnt{color:var(--dim);font-size:15px}
+#bdN{font-size:13px;color:var(--dim);padding:2px 8px}
+.slot{background:var(--slab);padding:12px;min-height:76px;border-radius:3px;overflow:hidden;line-height:1.3}
+.slot b{display:block;font-size:18px}.slot span{font-size:14px;color:var(--dim)}
+.slot.e{background:#1a1d2166}.slot.e b{color:var(--dim);font-weight:500}
+.slot.zz{background:#3a1511}
+#md{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#md button{text-align:left;padding:14px 16px}#md b{display:block;font:800 26px/1.1 "Barlow Condensed",Impact,sans-serif}#md span{font-weight:400;font-size:15px}
+#mdD{margin:0;max-width:78ch}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 24px}
+.opt div>span{display:block;margin-bottom:6px;color:var(--dim)}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.nt{font-size:14px;color:var(--dim);margin-top:6px}
+button[aria-pressed=true]:hover,button[aria-pressed=true]:focus{background:var(--bone);color:#14161a}
+#sdN{color:#ffb59f;min-height:22px;margin-top:6px;font-size:15px}
+.lf{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--dim)}.keys b{color:var(--bone)}
+@media(max-width:760px){#sl{grid-template-columns:repeat(3,minmax(0,1fr))}#md{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="lobby" class="screen" hidden>
+<div class="lb">
+<div class="lh"><h2>Oda</h2><div id="codeB"><span>Davet kodu</span><span id="codeO"></span><button id="cpB">Kodu kopyala</button><button id="lnB" hidden>Bağlantıyı kopyala</button></div></div>
+<div id="cnt"></div><div id="sl"></div>
+<div id="md" role="group" aria-label="Oyun modu"></div>
+<p id="mdD"></p>
+<div class="opt">
+<div id="sdR"><span>Tarafın</span><div class="seg"><button id="sdA"></button><button id="sdB"></button></div><div id="sdN"></div></div>
+<div><span>Harita</span><div class="seg" id="mps"></div><div id="mpD" class="nt"></div></div>
+<div><span>Sınıfın</span><div class="seg" id="cls"></div><div id="clD" class="nt"></div></div>
+<div><span>Zorluk</span><div class="seg" id="dfs"></div></div>
+<div id="btR"><span>Takıma katılan botlar</span><div class="seg" id="bts"></div></div>
+</div>
+<div class="lf"><button id="lvB">Odadan çık</button><button class="main" id="goB">Başlat</button></div>
+<div class="keys"><span><b>WASD</b> yürü</span><span><b>Shift</b> koş</span><span><b>Sol tık</b> ateş</span><span><b>Sağ tık</b> nişan</span><span><b>R</b> doldur</span><span><b>Q</b> silah değiştir</span><span><b>V</b> bıçak</span><span><b>G</b> bomba</span><span><b>T</b> molotof</span><span><b>X</b> sınıf yeteneği</span><span><b>E</b> kullan, kaldır</span><span><b>C</b> çömel</span><span><b>Enter</b> yaz</span><span><b>P</b> ayarlar</span></div>
+</div>
+</section>
+
+<style>
+#game{position:fixed;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none;text-shadow:0 1px 3px #000,0 0 8px #0008}
+.hud{position:absolute}
+#ex34{left:50%;top:50%;width:26px;height:26px;margin:-13px;background:linear-gradient(#fff,#fff) 50% 0/2px 8px,linear-gradient(#fff,#fff) 50% 100%/2px 8px,linear-gradient(#fff,#fff) 0 50%/8px 2px,linear-gradient(#fff,#fff) 100% 50%/8px 2px;background-repeat:no-repeat;filter:drop-shadow(0 0 1px #000);transition:opacity .1s}
+#hit{left:50%;top:50%;width:34px;height:34px;margin:-17px;position:absolute;opacity:0;background:linear-gradient(45deg,#0000 47%,#fff 47% 53%,#0000 53%),linear-gradient(-45deg,#0000 47%,#fff 47% 53%,#0000 53%);-webkit-mask:radial-gradient(circle,#0000 8px,#000 9px);mask:radial-gradient(circle,#0000 8px,#000 9px)}
+#hit.n{opacity:.85}#hit.h{opacity:1;filter:sepia(1) saturate(9) hue-rotate(-20deg)}#hit.k{opacity:1;filter:sepia(1) saturate(20) hue-rotate(-50deg) brightness(.8);transform:scale(1.25)}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#0000 0 38vmin,#000 38.4vmin)}
+#scope::before,#scope::after{content:"";position:absolute;background:#000}
+#scope::before{left:50%;top:0;bottom:0;width:1.5px}#scope::after{top:50%;left:0;right:0;height:1.5px}
+#tl{left:18px;bottom:18px;width:250px}
+#hpT{font-size:52px}#tl .bar{height:7px;background:#000a;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--bone)}#stI{background:#6fb1c9!important}
+#pk{display:flex;gap:5px;min-height:18px;margin-bottom:6px}#pk i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px #0008}
+#iz{display:flex;gap:4px;align-items:center;font-weight:600;color:#a6e07a;margin-bottom:4px}#iz i{width:22px;height:8px;background:#000a}#iz i.on{background:#8bd450}
+#br{right:18px;bottom:18px;text-align:right}
+#amT{font-size:58px}#amT.low{color:#ff6a4f}#amR{font-size:24px;color:#d2cabc}#wn{font-size:18px;font-weight:600}#w2,#gr{color:#d2cabc;font-size:15px;display:block}
+#pts{right:18px;bottom:172px;text-align:right}#ptT{font-size:36px;color:var(--gold)}#ptA{position:absolute;right:0;bottom:36px}#ptA i{display:block;font-style:normal;font-weight:700;color:var(--gold);animation:up .9s forwards}
+@keyframes up{to{transform:translateY(-34px);opacity:0}}
+#tc{top:12px;left:50%;transform:translateX(-50%);text-align:center}
+#rdT{font-size:46px;color:#e2533d}#rdS{font-weight:600}#fxT{color:var(--gold);font-weight:700}
+#war{display:grid;grid-template-columns:minmax(70px,150px) auto minmax(70px,150px);gap:12px;align-items:center;margin-top:4px}
+#war .bar{height:8px;background:#000a}#war .bar i{height:8px}#b0{background:#e0a24a!important}#b1{background:#5aa9e6!important}#war .l{display:grid;justify-items:end}#war .r{display:grid;justify-items:start}#war .bar{width:100%}#war .l .bar i{margin-left:auto}
+#t0,#t1{font-size:30px}#cp{display:flex;gap:5px}#cp span{width:32px;height:32px;display:grid;place-items:center;background:#0009;border:2px solid #cfd2d5;font-weight:700}#cp .a{background:#e0a24a;border-color:#e0a24a;color:#111;text-shadow:none}#cp .b{background:#5aa9e6;border-color:#5aa9e6;color:#111;text-shadow:none}#cp .x{animation:bl .5s infinite alternate}@keyframes bl{to{opacity:.4}}
+#bo{top:14px;left:18px;width:210px;font-size:15px}#chT{color:var(--gold);font-weight:700;margin-bottom:4px}
+#board div{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:3px 8px;background:#0007;margin-bottom:2px}#board b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#board i{grid-column:1/-1;height:3px;background:#d9d0c0}
+#board .dn{background:#a0221499}#board .ot{opacity:.5}#board .zb{background:#4a120c99}#board .me{box-shadow:inset 3px 0 var(--bone)}
+#rad{right:18px;top:14px;width:148px;height:148px}
+#mapL{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:#0b0d0fe6;padding:14px 26px;font-size:20px;font-weight:600;z-index:4}
+#abB{left:50%;bottom:20px;transform:translateX(-50%);min-width:170px;text-align:center;font-weight:600;color:#c9c1b3}#abB.ok{color:#fff}#abB .bar{height:4px;background:#000a;margin-top:4px}#abB.ok .bar i{background:var(--gold)}
+#fd{top:172px;right:18px;width:min(380px,40vw);text-align:right;font-size:15px}
+#feed div{margin-bottom:3px}#feed i{font-style:normal;color:var(--dim);margin:0 7px}#feed .bad{color:#ff9a86}#feed .good{color:#a5e09f}#feed .gold{color:var(--gold);font-weight:700}
+#menuB{pointer-events:auto;position:absolute;right:18px;top:150px;display:none}
+#banner{left:50%;top:19%;transform:translateX(-50%);text-align:center;width:min(720px,92vw);opacity:0;transition:opacity .35s;font-size:18px;font-weight:500}
+#bA{font-size:clamp(38px,6.5vw,76px);display:block}#banner.bad #bA{color:#e2533d}#banner.good #bA{color:#9fdc97}#banner.gold #bA{color:var(--gold)}
+#pops{left:50%;top:56%;transform:translateX(-50%);text-align:center;font-weight:600}#pops div{animation:up 1.7s ease-in forwards}#pops b{color:var(--gold)}
+#use{left:50%;bottom:23%;transform:translateX(-50%);background:#0b0d0fc9;padding:9px 18px;border-radius:3px;text-align:center;font-weight:600;max-width:92vw}#useC{color:var(--gold);margin-left:10px}#use.no{color:#b3aa9c}
+#rvB{left:50%;bottom:20%;transform:translateX(-50%);width:240px;height:8px;background:#000a}#rvI{display:block;height:100%;background:var(--ok)}
+#load{left:50%;bottom:32%;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto;text-shadow:none;flex-wrap:wrap;justify-content:center;width:min(760px,94vw)}#load b,#load span{display:block}#load span{font-weight:400;font-size:14px}
+#chat{left:18px;bottom:170px;width:min(340px,60vw);font-size:15px}#chI{position:absolute;left:18px;bottom:136px;width:min(340px,70vw)!important;pointer-events:auto}
+#tags{position:absolute;inset:0;overflow:hidden}.tag{position:absolute;left:0;top:0;font-weight:700;font-size:14px;white-space:nowrap}.tag.pt{font-size:18px}.tag.big{font:800 26px "Barlow Condensed",Impact,sans-serif}
+#lockM{position:absolute;inset:0;display:grid;place-items:center;background:#0b0d0f99;pointer-events:auto;cursor:pointer;border:0;font-size:24px;border-radius:0}
+.z #abB,.z #ex34,.z #scope,.z #pts,.z #pk,.z .st{display:none}
+#nub{position:absolute;display:none;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fff6}#nub i{position:absolute;left:29px;top:29px;width:50px;height:50px;border-radius:50%;background:#fff6}
+#tb{display:none;pointer-events:auto}
+.t{pointer-events:auto!important;touch-action:none}.t #tb{display:block}.t #tb button{position:absolute;width:60px;height:60px;border-radius:50%;padding:0;background:#0b0d0f99;border-color:#fff5;font-size:13px}
+.t #menuB{display:block;top:8px;right:112px}.t #rad{width:86px;height:86px;top:8px}.t #fd{top:100px;font-size:12px}.t #abB{display:none}.t #br{bottom:auto;top:62%;right:auto;left:18px;text-align:left;display:none}.t #tl{width:150px;bottom:auto;top:auto;bottom:10px;left:50%;transform:translateX(-50%)}.t #hpT{font-size:30px}.t #pts{bottom:auto;top:56px;right:112px}.t #ptT{font-size:26px}.t #bo{width:140px;font-size:12px}.t #rdT{font-size:32px}.t #amT{font-size:30px}.t #br{display:block;left:50%;transform:translateX(70px);top:auto;bottom:10px}.t #w2,.t #gr,.t #wn{font-size:12px}.t #chat{bottom:220px}
+@media(max-width:860px){#bo{width:150px;font-size:13px}#fd{width:34vw;font-size:13px}#hpT,#amT{font-size:40px}#rdT{font-size:34px}#tl{width:170px}}
+</style>
+<section id="game" hidden>
+<div id="tags"></div>
+<div id="scope" hidden></div><div id="ex34" class="hud"></div><div id="hit"></div>
+<div id="bo" class="hud"><div id="chT"></div><div id="board"></div><div id="bdN"></div></div>
+<div id="tc" class="hud"><div id="rdT" class="cd"></div><div id="rdS"></div><div id="fxT"></div>
+<div id="war" hidden><div class="l"><span id="t0" class="cd"></span><div class="bar"><i id="b0"></i></div></div><div id="cp"><span>A</span><span>B</span><span>C</span></div><div class="r"><span id="t1" class="cd"></span><div class="bar"><i id="b1"></i></div></div></div></div>
+<div id="fd" class="hud"><div id="feed"></div></div>
+<div id="banner" class="hud"><b id="bA" class="cd"></b><span id="bB"></span></div>
+<div id="pops" class="hud"></div>
+<div id="use" class="hud" hidden><span id="useT"></span><span id="useC"></span></div>
+<div id="rvB" class="hud" hidden><i id="rvI"></i></div>
+<div id="load" class="hud" hidden></div><span id="dead" hidden></span>
+<canvas id="rad" width="264" height="264" class="hud"></canvas><div id="mapL" class="hud" hidden>Harita yükleniyor</div><div id="abB" class="hud"><span id="abN"></span><div class="bar"><i id="abI"></i></div></div><div id="tl" class="hud"><div id="iz" hidden></div><div id="pk"></div><span id="hpT" class="cd"></span><div class="bar" style="height:5px"><i id="arI" style="background:#62b4ea"></i></div><div class="bar"><i id="hpI"></i></div><div class="bar st"><i id="stI"></i></div></div>
+<div id="pts" class="hud"><div id="ptA"></div><span id="ptT" class="cd"></span></div>
+<div id="br" class="hud"><span id="amT" class="cd"></span> <span id="amR" class="cd"></span><div id="wn"></div><span id="w2"></span><span id="gr"></span></div>
+<div id="chat" class="hud"></div><input id="chI" maxlength="80" placeholder="Takıma yaz, Enter ile gönder" aria-label="Takım mesajı" hidden>
+<div id="nub"><i></i></div>
+<div id="tb"><button data-b="f" style="right:26px;bottom:96px;width:78px;height:78px">Ateş</button><button data-b="a" style="right:116px;bottom:120px">Nişan</button><button data-b="j" style="right:20px;bottom:24px">Zıpla</button><button data-b="r" style="right:92px;bottom:40px">Doldur</button><button data-b="e" style="right:164px;bottom:52px">Kullan</button><button data-b="w" style="right:30px;bottom:188px">Silah</button><button data-b="g" style="right:104px;bottom:198px">Bomba</button><button data-b="k" style="right:180px;bottom:134px">Bıçak</button><button data-b="x" style="right:236px;bottom:52px">Yetenek</button><button data-b="m" style="right:176px;bottom:206px">Molotof</button></div>
+<button id="menuB">Menü</button>
+<button id="lockM" hidden>Oynamak için tıkla</button>
+</section>
+
+<style>
+#over{background:#0b0d0fe0}
+.ov{max-width:860px;margin:auto;padding:36px 18px;display:grid;gap:20px}
+.ov h2{font-size:clamp(40px,7vw,76px)}
+.ov p{margin:0;color:var(--dim)}
+#aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px}#aw div{background:var(--slab);padding:12px 14px}#aw b{display:block;font:800 26px/1.1 "Barlow Condensed",Impact,sans-serif;color:var(--gold)}#aw span{color:var(--dim)}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{color:var(--dim);font-weight:500}th:nth-child(2),td:nth-child(2){text-align:left;font-weight:700}tr.me td{background:#ffffff12}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 4px}}
+#help{position:fixed;inset:0;overflow:auto;background:#0b0d0fcc;display:grid;place-items:center;padding:16px;z-index:5}
+.hp{background:#1a1d21;border-radius:4px;padding:22px;width:min(520px,100%);display:grid;gap:12px}.hp h2{font-size:36px}.hp label{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px}
+#ld{position:fixed;inset:0;background:#0b0d0f;display:grid;place-content:center;justify-items:center;gap:16px;z-index:9;transition:opacity .8s;text-align:center;padding:20px}#ld.off{opacity:0;pointer-events:none}#ld h2{font-size:clamp(48px,9vw,88px)}#ld .bar{width:min(340px,70vw);height:5px;background:#2a2e33}#ldI{display:block;height:100%;width:0;background:var(--blood)}
+</style>
+<section id="over" class="screen" hidden><div class="ov"><h2 id="ovT"></h2><p id="ovS"></p><p id="ovX" style="color:var(--gold)"></p><div id="aw"></div><div class="sc"><table><thead><tr><th></th><th>Oyuncu</th><th>Puan</th><th>Av</th><th>Kafa</th><th>Ölüm</th><th>Kapışma</th></tr></thead><tbody id="ovL"></tbody></table></div><div class="lf" style="justify-content:flex-start"><button class="main" id="againB"></button><button id="ovQ">Odadan çık</button></div></div></section>
+<div id="help" hidden><div class="hp"><h2>Ayarlar</h2>
+<div><div style="margin-bottom:6px">Grafik kalitesi</div><div class="seg" id="qs"></div></div>
+<label for="snR">Fare hassasiyeti<input type="range" id="snR" min=".2" max="3" step=".05"></label>
+<label for="fvR">Görüş açısı<input type="range" id="fvR" min="60" max="100" step="1"></label>
+<label for="vlR">Ses<input type="range" id="vlR" min="0" max="1" step=".02"></label>
+<div class="seg"><button class="main" id="pX">Devam et</button><button id="fsB">Tam ekran</button><button id="pZ">Zombi tarafına geç</button><button id="pQ">Oyundan çık</button></div>
+<details><summary>Kullanılan açık kaynaklar</summary><p style="font-size:14px;color:var(--dim)">Karakterler ve hareketler: Microsoft Rocketbox, Copyright (c) 2020 Microsoft, MIT. Silah ve eşya modelleri: Quaternius, CC0. Yüzey dokuları: ambientCG, CC0. 3D motor: three.js, Copyright (c) 2010-2024 three.js authors, MIT. Bağlantı: PeerJS, MIT.</p><p style="font-size:13px;color:var(--dim)">MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, including the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies, subject to including the above copyright notices and this permission notice. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p></details></div></div>
+<div id="ld"><h2 id="ldH">Karantina 34</h2><div class="bar"><i id="ldI"></i></div><span id="ldT">Şehir yükleniyor</span></div>
+<script>window.K34_WS=1</script>
+<script src="assets.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
