@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: karantina-34
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /saglik
