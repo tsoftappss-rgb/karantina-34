@@ -1,4 +1,4 @@
-# Karantina 34
+# TEKMER-46
 
 Tarayıcıda çalışan, davet kodlu, kişi sınırı olmayan birinci şahıs zombi oyunu.
 

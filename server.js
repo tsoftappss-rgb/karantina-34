@@ -77,5 +77,5 @@ function enter(ws, code, mode) {
 }
 setInterval(() => { for (const ws of wss.clients) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 20000);
 
-server.listen(PORT, '0.0.0.0', () => console.log('Karantina 34 hazır, port ' + PORT));
+server.listen(PORT, '0.0.0.0', () => console.log('TEKMER-46 hazır, port ' + PORT));
 process.on('SIGTERM', () => { for (const ws of wss.clients) ws.close(1012); server.close(() => process.exit(0)); setTimeout(() => process.exit(0), 4000); });
